@@ -1,0 +1,47 @@
+name: Nightly Lakehouse & ML Pipeline Check
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  e2e-lakehouse-ml-dq:
+    name: End-to-End Lakehouse, ML & DQ Run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Lakehouse, ML Training, Decision Engine & Data Quality
+        env:
+          USE_SQLITE: "true"
+          JWT_SECRET_KEY: ${{ secrets.CI_JWT_SECRET || 'ci-test-secret-key-min-32-chars-autocare' }}
+        run: |
+          python data/generator/generate_datasets.py --vehicles 300 --dealers 20 --telemetry 2000 --diagnostics 500 --service 400 --warranty 200 --parts 150
+          python -m streaming.lakehouse
+          python -m ml.train_models
+          python -m automation.decision_engine
+          python -m orchestration.data_quality
+
+      - name: Upload ML evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-evaluation-report
+          path: |
+            ml/artifacts/model_evaluation_report.json
+            ml/artifacts/forecasts.json
+          if-no-files-found: warn

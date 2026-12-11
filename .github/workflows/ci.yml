@@ -3,29 +3,46 @@ name: AutoCare Intelligence CI/CD
 on:
   push:
     branches: [main, develop]
+    tags: ["v*"]
   pull_request:
-    branches: [main]
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+  packages: write
 
 jobs:
-  backend-and-data-tests:
+  python-lint-and-tests:
+    name: Backend, ML & Pipeline Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
 
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Python lint (ruff)
-        run: ruff check backend streaming ml automation orchestration tests || true
+      - name: Python static checks (ruff)
+        run: ruff check --select E9,F63,F7,F82 backend streaming ml automation orchestration tests
 
-      - name: Generate sample datasets & run full pytest suite
+      - name: Validate Airflow DAG syntax
+        run: python -m py_compile orchestration/airflow/dags/autocare_dags.py
+
+      - name: Generate sample datasets & run pytest suite
         env:
           USE_SQLITE: "true"
           JWT_SECRET_KEY: ${{ secrets.CI_JWT_SECRET || 'ci-test-secret-key-min-32-chars-autocare' }}
@@ -33,61 +50,150 @@ jobs:
           python data/generator/generate_datasets.py --vehicles 200 --dealers 15 --telemetry 1000 --diagnostics 300 --service 300 --warranty 150 --parts 100
           pytest -v
 
-  dbt-validation:
+  dbt-and-compose-validation:
+    name: dbt & Docker Compose Validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configuration
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dbt-postgres and parse project
+
+      - name: Install dbt-postgres and parse models
         run: |
           pip install dbt-core dbt-postgres
           cd warehouse/dbt
           dbt parse --profiles-dir .
 
   frontend-lint-and-build:
+    name: Frontend Lint & Next.js Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: "npm"
-          cache-dependency-path: frontend/package.json
-      - name: Install dependencies
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
         working-directory: frontend
-        run: npm install
-      - name: Lint frontend
+        run: npm ci
+
+      - name: Run ESLint
         working-directory: frontend
         run: npm run lint
+
       - name: Build Next.js production bundle
         working-directory: frontend
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8000
         run: npm run build
 
-  docker-build:
-    needs: [backend-and-data-tests, frontend-lint-and-build]
+  docker-build-and-push:
+    name: Build & Publish Docker Images (${{ matrix.component }})
+    needs: [python-lint-and-tests, dbt-and-compose-validation, frontend-lint-and-build]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: backend
+            dockerfile: docker/Dockerfile.backend
+          - component: frontend
+            dockerfile: docker/Dockerfile.frontend
+          - component: pipeline
+            dockerfile: docker/Dockerfile.pipeline
     steps:
-      - uses: actions/checkout@v4
-      - name: Build Backend Docker image
-        run: docker build -f docker/Dockerfile.backend -t autocare-backend:ci .
-      - name: Build Frontend Docker image
-        run: docker build -f docker/Dockerfile.frontend -t autocare-frontend:ci .
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}-${{ matrix.component }}
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=sha,prefix=sha-
+
+      - name: Build (and push on main/tags)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=${{ matrix.component }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.component }}
 
   deploy-gcp-cloud-run:
-    if: github.ref == 'refs/heads/main' && vars.ENABLE_GCP_DEPLOY == 'true'
-    needs: [docker-build]
+    name: Deploy to GCP Cloud Run
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_GCP_DEPLOY == 'true'
+    needs: [docker-build-and-push]
     runs-on: ubuntu-latest
+    environment: production
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
-      - name: Configure Docker & Deploy to Cloud Run
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build, push, and deploy to Cloud Run
+        env:
+          REGION: ${{ vars.GCP_REGION || 'us-central1' }}
+          PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
         run: |
-          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
-          echo "Deploy backend & frontend images using secrets.GCP_PROJECT_ID"
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+          BACKEND_IMG="${REGION}-docker.pkg.dev/${PROJECT_ID}/autocare/backend:${GITHUB_SHA::7}"
+          FRONTEND_IMG="${REGION}-docker.pkg.dev/${PROJECT_ID}/autocare/frontend:${GITHUB_SHA::7}"
+
+          docker build -f docker/Dockerfile.backend -t "${BACKEND_IMG}" .
+          docker push "${BACKEND_IMG}"
+
+          gcloud run deploy autocare-backend \
+            --image "${BACKEND_IMG}" \
+            --region "${REGION}" \
+            --platform managed \
+            --allow-unauthenticated \
+            --set-secrets JWT_SECRET_KEY=autocare-jwt:latest,DATABASE_URL=autocare-db-url:latest
+
+          BACKEND_URL=$(gcloud run services describe autocare-backend --region "${REGION}" --format 'value(status.url)')
+          docker build -f docker/Dockerfile.frontend --build-arg NEXT_PUBLIC_API_URL="${BACKEND_URL}" -t "${FRONTEND_IMG}" .
+          docker push "${FRONTEND_IMG}"
+
+          gcloud run deploy autocare-frontend \
+            --image "${FRONTEND_IMG}" \
+            --region "${REGION}" \
+            --platform managed \
+            --allow-unauthenticated
