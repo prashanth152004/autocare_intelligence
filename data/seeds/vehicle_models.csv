@@ -1,0 +1,13 @@
+model_id,model_name,variant,powertrain,launch_year,msrp_usd
+MDL-01,Apex EV,Standard,Electric,2021,52000
+MDL-02,Apex EV,Long Range,Electric,2022,61000
+MDL-03,Apex EV,Performance,Electric,2023,72000
+MDL-04,Horizon SUV,Base,Hybrid,2020,44000
+MDL-05,Horizon SUV,Touring,Hybrid,2021,51000
+MDL-06,Horizon SUV,AWD,Gasoline,2022,56000
+MDL-07,Vanguard Sedan,SE,Gasoline,2019,34000
+MDL-08,Vanguard Sedan,Limited,Hybrid,2021,43000
+MDL-09,Titan Truck,Work,Diesel,2020,49000
+MDL-10,Titan Truck,Off-Road,Diesel,2023,66000
+MDL-11,Pulse Crossover,City,Hybrid,2022,39000
+MDL-12,Pulse Crossover,Sport,Gasoline,2023,45000

@@ -1,0 +1,46 @@
+case_id,vehicle_id,dealer_id,diagnostic_code,component,priority,status,created_at,recommended_action
+CASE-00001,VEH-00727,DLR-058,P0700,Transmission Control Unit,Critical,Open,2026-10-18T02:00:00+00:00,Immediate inspection of Transmission Control Unit for DTC P0700
+CASE-00002,VEH-04949,DLR-042,P0201,Fuel Injector,Critical,Scheduled,2026-06-25T13:00:00+00:00,Immediate inspection of Fuel Injector for DTC P0201
+CASE-00003,VEH-01953,DLR-004,P0201,Fuel Injector,Critical,Open,2026-09-19T17:00:00+00:00,Immediate inspection of Fuel Injector for DTC P0201
+CASE-00004,VEH-02688,DLR-063,P0A1A,Inverter Module,Critical,Open,2026-07-15T08:00:00+00:00,Immediate inspection of Inverter Module for DTC P0A1A
+CASE-00005,VEH-02818,DLR-042,C1A67,ADAS Radar Sensor,Critical,Open,2026-08-02T19:00:00+00:00,Immediate inspection of ADAS Radar Sensor for DTC C1A67
+CASE-00006,VEH-01617,DLR-039,P261A,Thermal Cooling Pump,Critical,Open,2026-10-19T07:00:00+00:00,Immediate inspection of Thermal Cooling Pump for DTC P261A
+CASE-00007,VEH-02868,DLR-093,P0201,Fuel Injector,Critical,Scheduled,2026-09-20T01:00:00+00:00,Immediate inspection of Fuel Injector for DTC P0201
+CASE-00008,VEH-02826,DLR-039,P261A,Thermal Cooling Pump,Critical,Open,2026-07-26T18:00:00+00:00,Immediate inspection of Thermal Cooling Pump for DTC P261A
+CASE-00009,VEH-03094,DLR-030,P0A80,Battery Pack,Critical,Open,2026-11-05T13:00:00+00:00,Immediate inspection of Battery Pack for DTC P0A80
+CASE-00010,VEH-03550,DLR-069,P0A94,Inverter Module,Critical,In Progress,2026-09-29T13:00:00+00:00,Immediate inspection of Inverter Module for DTC P0A94
+CASE-00011,VEH-02700,DLR-006,P0299,Turbocharger,Critical,In Progress,2026-07-13T19:00:00+00:00,Immediate inspection of Turbocharger for DTC P0299
+CASE-00012,VEH-00805,DLR-080,U0235,ADAS Radar Sensor,Critical,Scheduled,2026-09-15T09:00:00+00:00,Immediate inspection of ADAS Radar Sensor for DTC U0235
+CASE-00013,VEH-00591,DLR-095,P0234,Turbocharger,Critical,Open,2026-11-26T22:00:00+00:00,Immediate inspection of Turbocharger for DTC P0234
+CASE-00014,VEH-04919,DLR-051,P0730,Transmission Control Unit,Critical,Open,2026-11-25T04:00:00+00:00,Immediate inspection of Transmission Control Unit for DTC P0730
+CASE-00015,VEH-03288,DLR-048,P0A7F,Battery Pack,Critical,Scheduled,2026-07-28T07:00:00+00:00,Immediate inspection of Battery Pack for DTC P0A7F
+CASE-00016,VEH-00166,DLR-068,P0A1A,Inverter Module,Critical,Scheduled,2026-10-16T04:00:00+00:00,Immediate inspection of Inverter Module for DTC P0A1A
+CASE-00017,VEH-04799,DLR-098,C1750,Suspension Strut,Critical,Open,2026-09-09T21:00:00+00:00,Immediate inspection of Suspension Strut for DTC C1750
+CASE-00018,VEH-01339,DLR-011,P0562,Alternator,Critical,In Progress,2026-07-08T12:00:00+00:00,Immediate inspection of Alternator for DTC P0562
+CASE-00019,VEH-00085,DLR-024,P0730,Transmission Control Unit,Critical,Open,2026-08-07T04:00:00+00:00,Immediate inspection of Transmission Control Unit for DTC P0730
+CASE-00020,VEH-02375,DLR-087,P0A7F,Battery Pack,Critical,In Progress,2026-11-20T19:00:00+00:00,Immediate inspection of Battery Pack for DTC P0A7F
+CASE-00021,VEH-02892,DLR-001,P0299,Turbocharger,Critical,In Progress,2026-09-16T08:00:00+00:00,Immediate inspection of Turbocharger for DTC P0299
+CASE-00022,VEH-01167,DLR-083,P0A80,Battery Pack,Critical,In Progress,2026-11-22T06:00:00+00:00,Immediate inspection of Battery Pack for DTC P0A80
+CASE-00023,VEH-03978,DLR-027,P0730,Transmission Control Unit,Critical,Open,2026-11-16T02:00:00+00:00,Immediate inspection of Transmission Control Unit for DTC P0730
+CASE-00024,VEH-04784,DLR-095,P0A1A,Inverter Module,Critical,Scheduled,2026-09-27T06:00:00+00:00,Immediate inspection of Inverter Module for DTC P0A1A
+CASE-00025,VEH-00388,DLR-058,C0020,Brake Actuator,Critical,Open,2026-10-29T10:00:00+00:00,Immediate inspection of Brake Actuator for DTC C0020
+CASE-00026,VEH-01093,DLR-024,P261A,Thermal Cooling Pump,Critical,Scheduled,2026-06-16T06:00:00+00:00,Immediate inspection of Thermal Cooling Pump for DTC P261A
+CASE-00027,VEH-01193,DLR-022,P0A1A,Inverter Module,Critical,Scheduled,2026-07-21T07:00:00+00:00,Immediate inspection of Inverter Module for DTC P0A1A
+CASE-00028,VEH-00486,DLR-024,P0234,Turbocharger,Critical,Scheduled,2026-08-24T06:00:00+00:00,Immediate inspection of Turbocharger for DTC P0234
+CASE-00029,VEH-04676,DLR-097,P0A7F,Battery Pack,Critical,In Progress,2026-11-15T22:00:00+00:00,Immediate inspection of Battery Pack for DTC P0A7F
+CASE-00030,VEH-03329,DLR-096,P0A7F,Battery Pack,Critical,Scheduled,2026-10-26T23:00:00+00:00,Immediate inspection of Battery Pack for DTC P0A7F
+CASE-00031,VEH-03612,DLR-058,P0A94,Inverter Module,Critical,In Progress,2026-10-09T16:00:00+00:00,Immediate inspection of Inverter Module for DTC P0A94
+CASE-00032,VEH-04604,DLR-068,U0235,ADAS Radar Sensor,Critical,Scheduled,2026-07-15T17:00:00+00:00,Immediate inspection of ADAS Radar Sensor for DTC U0235
+CASE-00033,VEH-00666,DLR-066,P0730,Transmission Control Unit,Critical,Open,2026-11-07T18:00:00+00:00,Immediate inspection of Transmission Control Unit for DTC P0730
+CASE-00034,VEH-00137,DLR-089,P0730,Transmission Control Unit,Critical,Scheduled,2026-11-08T20:00:00+00:00,Immediate inspection of Transmission Control Unit for DTC P0730
+CASE-00035,VEH-00486,DLR-024,P0299,Turbocharger,Critical,Open,2026-08-26T14:00:00+00:00,Immediate inspection of Turbocharger for DTC P0299
+CASE-00036,VEH-02228,DLR-072,P0117,Thermal Cooling Pump,Critical,Open,2026-06-14T04:00:00+00:00,Immediate inspection of Thermal Cooling Pump for DTC P0117
+CASE-00037,VEH-02033,DLR-048,P0730,Transmission Control Unit,Critical,Scheduled,2026-11-18T22:00:00+00:00,Immediate inspection of Transmission Control Unit for DTC P0730
+CASE-00038,VEH-04641,DLR-049,P0234,Turbocharger,Critical,Scheduled,2026-09-27T04:00:00+00:00,Immediate inspection of Turbocharger for DTC P0234
+CASE-00039,VEH-03654,DLR-015,P0620,Alternator,Critical,In Progress,2026-08-30T12:00:00+00:00,Immediate inspection of Alternator for DTC P0620
+CASE-00040,VEH-00928,DLR-082,P0562,Alternator,Critical,Scheduled,2026-11-30T05:00:00+00:00,Immediate inspection of Alternator for DTC P0562
+CASE-00041,VEH-00745,DLR-093,P0A7F,Battery Pack,Critical,In Progress,2026-08-04T07:00:00+00:00,Immediate inspection of Battery Pack for DTC P0A7F
+CASE-00042,VEH-04304,DLR-060,P0171,Fuel Injector,Critical,In Progress,2026-11-27T22:00:00+00:00,Immediate inspection of Fuel Injector for DTC P0171
+CASE-00043,VEH-00640,DLR-036,P0201,Fuel Injector,Critical,Scheduled,2026-06-16T23:00:00+00:00,Immediate inspection of Fuel Injector for DTC P0201
+CASE-00044,VEH-04844,DLR-090,P0A1A,Inverter Module,Critical,Scheduled,2026-11-12T16:00:00+00:00,Immediate inspection of Inverter Module for DTC P0A1A
+CASE-00045,VEH-02206,DLR-088,C0020,Brake Actuator,Critical,Open,2026-08-15T23:00:00+00:00,Immediate inspection of Brake Actuator for DTC C0020

@@ -1,0 +1,12 @@
+autocare_dw:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      user: "{{ env_var('POSTGRES_USER', 'autocare') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'autocare_dev_pass') }}"
+      port: 5432
+      dbname: "{{ env_var('POSTGRES_DB', 'autocare_dw') }}"
+      schema: dw_dbt
+      threads: 4

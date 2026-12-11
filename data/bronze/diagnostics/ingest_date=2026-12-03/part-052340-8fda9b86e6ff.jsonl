@@ -1,0 +1,1 @@
+{"_ingestion_ts": "2026-12-03T05:23:40.724751+00:00", "_source": "kafka_stream", "_batch_id": "8fda9b86e6ff", "diagnostic_id": "DIA-LIVE-307BC342", "vehicle_id": "VEH-00059", "timestamp": "2026-12-03T05:23:40.724745+00:00", "code": "P261A", "component": "Thermal Cooling Pump", "severity": "Critical", "description": "Coolant Pump B Control Circuit"}

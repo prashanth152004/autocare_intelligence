@@ -1,0 +1,1 @@
+{"_ingestion_ts": "2026-12-03T05:23:36.111244+00:00", "_source": "kafka_stream", "_batch_id": "62dd672412cb", "diagnostic_id": "DIA-LIVE-E48EC086", "vehicle_id": "VEH-00013", "timestamp": "2026-12-03T05:23:36.111239+00:00", "code": "P0299", "component": "Turbocharger", "severity": "Critical", "description": "Turbocharger Underboost"}

@@ -1,0 +1,11 @@
+component_id,component_name,system_category,unit_cost_usd,base_lead_time_days,failure_weight
+CMP-01,Battery Pack,Powertrain,4200.0,14,0.18
+CMP-02,Thermal Cooling Pump,Thermal,680.0,5,0.16
+CMP-03,Turbocharger,Engine,2150.0,10,0.09
+CMP-04,Alternator,Electrical,540.0,4,0.11
+CMP-05,Brake Actuator,Braking,920.0,7,0.13
+CMP-06,Transmission Control Unit,Drivetrain,1650.0,9,0.1
+CMP-07,Inverter Module,Powertrain,2400.0,12,0.11
+CMP-08,Suspension Strut,Chassis,780.0,6,0.05
+CMP-09,Fuel Injector,Engine,490.0,3,0.04
+CMP-10,ADAS Radar Sensor,Electronics,1350.0,8,0.03

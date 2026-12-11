@@ -1,0 +1,1 @@
+{"_ingestion_ts": "2026-12-03T05:23:37.197540+00:00", "_source": "kafka_stream", "_batch_id": "cff3e3070f3e", "diagnostic_id": "DIA-LIVE-A34F769B", "vehicle_id": "VEH-00073", "timestamp": "2026-12-03T05:23:37.197535+00:00", "code": "P0A94", "component": "Inverter Module", "severity": "Critical", "description": "DC/DC Converter Performance"}

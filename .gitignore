@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local Data & Runtime Artifacts (keep structure, ignore large generated data/logs if desired)
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+warehouse/dbt/target/
+warehouse/dbt/dbt_packages/
+warehouse/dbt/logs/
+orchestration/airflow/logs/
+ml/artifacts/*.joblib
+
+# OS
+.DS_Store
+Thumbs.db

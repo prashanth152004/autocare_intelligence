@@ -1,0 +1,101 @@
+dealer_id,dealer_name,region,city,tier,service_bays,sla_target_hours,rating
+DLR-001,San Jose AutoCare Hub #01,North America - West,San Jose,Flagship,28,24,4.3
+DLR-002,Newark AutoCare Hub #02,North America - East,Newark,Flagship,55,24,4.79
+DLR-003,Detroit AutoCare Hub #03,North America - Central,Detroit,Flagship,28,24,3.91
+DLR-004,Frankfurt AutoCare Hub #04,Europe - Central,Frankfurt,Flagship,52,24,4.92
+DLR-005,San Jose AutoCare Hub #05,North America - West,San Jose,Flagship,54,24,4.7
+DLR-006,Newark AutoCare Hub #06,North America - East,Newark,Flagship,55,24,3.95
+DLR-007,Detroit AutoCare Hub #07,North America - Central,Detroit,Flagship,58,24,4.23
+DLR-008,Frankfurt AutoCare Hub #08,Europe - Central,Frankfurt,Flagship,43,24,4.87
+DLR-009,San Jose AutoCare Hub #09,North America - West,San Jose,Flagship,56,24,4.75
+DLR-010,Newark AutoCare Hub #10,North America - East,Newark,Flagship,50,24,4.31
+DLR-011,Detroit AutoCare Hub #11,North America - Central,Detroit,Flagship,43,24,4.44
+DLR-012,Frankfurt AutoCare Hub #12,Europe - Central,Frankfurt,Flagship,34,24,3.87
+DLR-013,San Jose AutoCare Hub #13,North America - West,San Jose,Flagship,59,24,4.53
+DLR-014,Newark AutoCare Hub #14,North America - East,Newark,Flagship,58,24,4.67
+DLR-015,Detroit AutoCare Hub #15,North America - Central,Detroit,Flagship,53,24,4.92
+DLR-016,Frankfurt AutoCare Hub #16,Europe - Central,Frankfurt,Flagship,39,24,4.83
+DLR-017,San Jose AutoCare Hub #17,North America - West,San Jose,Flagship,52,24,4.02
+DLR-018,Newark AutoCare Hub #18,North America - East,Newark,Flagship,56,24,4.34
+DLR-019,Detroit AutoCare Hub #19,North America - Central,Detroit,Flagship,44,24,3.98
+DLR-020,Frankfurt AutoCare Hub #20,Europe - Central,Frankfurt,Flagship,26,24,4.59
+DLR-021,San Jose AutoCare Hub #21,North America - West,San Jose,Regional,33,36,4.91
+DLR-022,Newark AutoCare Hub #22,North America - East,Newark,Regional,28,36,4.17
+DLR-023,Detroit AutoCare Hub #23,North America - Central,Detroit,Regional,32,36,4.34
+DLR-024,Frankfurt AutoCare Hub #24,Europe - Central,Frankfurt,Regional,19,36,4.02
+DLR-025,San Jose AutoCare Hub #25,North America - West,San Jose,Regional,21,36,4.35
+DLR-026,Newark AutoCare Hub #26,North America - East,Newark,Regional,13,36,4.06
+DLR-027,Detroit AutoCare Hub #27,North America - Central,Detroit,Regional,24,36,4.3
+DLR-028,Frankfurt AutoCare Hub #28,Europe - Central,Frankfurt,Regional,26,36,4.76
+DLR-029,San Jose AutoCare Hub #29,North America - West,San Jose,Regional,25,36,4.16
+DLR-030,Newark AutoCare Hub #30,North America - East,Newark,Regional,27,36,4.76
+DLR-031,Detroit AutoCare Hub #31,North America - Central,Detroit,Regional,20,36,4.25
+DLR-032,Frankfurt AutoCare Hub #32,Europe - Central,Frankfurt,Regional,30,36,4.13
+DLR-033,San Jose AutoCare Hub #33,North America - West,San Jose,Regional,15,36,3.96
+DLR-034,Newark AutoCare Hub #34,North America - East,Newark,Regional,27,36,4.03
+DLR-035,Detroit AutoCare Hub #35,North America - Central,Detroit,Regional,30,36,4.7
+DLR-036,Frankfurt AutoCare Hub #36,Europe - Central,Frankfurt,Regional,10,36,4.56
+DLR-037,San Jose AutoCare Hub #37,North America - West,San Jose,Regional,21,36,4.7
+DLR-038,Newark AutoCare Hub #38,North America - East,Newark,Regional,27,36,4.33
+DLR-039,Detroit AutoCare Hub #39,North America - Central,Detroit,Regional,22,36,3.96
+DLR-040,Frankfurt AutoCare Hub #40,Europe - Central,Frankfurt,Regional,24,36,3.93
+DLR-041,San Jose AutoCare Hub #41,North America - West,San Jose,Regional,20,36,4.34
+DLR-042,Newark AutoCare Hub #42,North America - East,Newark,Regional,26,36,4.45
+DLR-043,Detroit AutoCare Hub #43,North America - Central,Detroit,Regional,11,36,4.53
+DLR-044,Frankfurt AutoCare Hub #44,Europe - Central,Frankfurt,Regional,29,36,4.44
+DLR-045,San Jose AutoCare Hub #45,North America - West,San Jose,Regional,12,36,4.15
+DLR-046,Newark AutoCare Hub #46,North America - East,Newark,Regional,23,36,3.84
+DLR-047,Detroit AutoCare Hub #47,North America - Central,Detroit,Regional,18,36,4.05
+DLR-048,Frankfurt AutoCare Hub #48,Europe - Central,Frankfurt,Regional,20,36,4.27
+DLR-049,San Jose AutoCare Hub #49,North America - West,San Jose,Regional,34,36,4.07
+DLR-050,Newark AutoCare Hub #50,North America - East,Newark,Regional,31,36,3.87
+DLR-051,Detroit AutoCare Hub #51,North America - Central,Detroit,Regional,31,36,4.14
+DLR-052,Frankfurt AutoCare Hub #52,Europe - Central,Frankfurt,Regional,17,36,4.56
+DLR-053,San Jose AutoCare Hub #53,North America - West,San Jose,Regional,13,36,4.7
+DLR-054,Newark AutoCare Hub #54,North America - East,Newark,Regional,23,36,4.56
+DLR-055,Detroit AutoCare Hub #55,North America - Central,Detroit,Regional,20,36,4.74
+DLR-056,Frankfurt AutoCare Hub #56,Europe - Central,Frankfurt,Regional,20,36,3.99
+DLR-057,San Jose AutoCare Hub #57,North America - West,San Jose,Regional,18,36,3.9
+DLR-058,Newark AutoCare Hub #58,North America - East,Newark,Regional,10,36,4.63
+DLR-059,Detroit AutoCare Hub #59,North America - Central,Detroit,Regional,27,36,3.99
+DLR-060,Frankfurt AutoCare Hub #60,Europe - Central,Frankfurt,Regional,21,36,4.38
+DLR-061,San Jose AutoCare Hub #61,North America - West,San Jose,Regional,33,36,4.6
+DLR-062,Newark AutoCare Hub #62,North America - East,Newark,Regional,13,36,4.31
+DLR-063,Detroit AutoCare Hub #63,North America - Central,Detroit,Regional,14,36,4.15
+DLR-064,Frankfurt AutoCare Hub #64,Europe - Central,Frankfurt,Regional,19,36,4.52
+DLR-065,San Jose AutoCare Hub #65,North America - West,San Jose,Regional,25,36,3.9
+DLR-066,Newark AutoCare Hub #66,North America - East,Newark,Authorized,19,36,3.94
+DLR-067,Detroit AutoCare Hub #67,North America - Central,Detroit,Authorized,18,36,4.84
+DLR-068,Frankfurt AutoCare Hub #68,Europe - Central,Frankfurt,Authorized,34,36,4.6
+DLR-069,San Jose AutoCare Hub #69,North America - West,San Jose,Authorized,21,36,4.91
+DLR-070,Newark AutoCare Hub #70,North America - East,Newark,Authorized,16,36,4.7
+DLR-071,Detroit AutoCare Hub #71,North America - Central,Detroit,Authorized,16,36,4.32
+DLR-072,Frankfurt AutoCare Hub #72,Europe - Central,Frankfurt,Authorized,27,36,4.11
+DLR-073,San Jose AutoCare Hub #73,North America - West,San Jose,Authorized,11,36,4.84
+DLR-074,Newark AutoCare Hub #74,North America - East,Newark,Authorized,12,36,4.32
+DLR-075,Detroit AutoCare Hub #75,North America - Central,Detroit,Authorized,27,36,4.15
+DLR-076,Frankfurt AutoCare Hub #76,Europe - Central,Frankfurt,Authorized,15,36,4.47
+DLR-077,San Jose AutoCare Hub #77,North America - West,San Jose,Authorized,23,36,4.79
+DLR-078,Newark AutoCare Hub #78,North America - East,Newark,Authorized,14,36,4.67
+DLR-079,Detroit AutoCare Hub #79,North America - Central,Detroit,Authorized,22,36,4.3
+DLR-080,Frankfurt AutoCare Hub #80,Europe - Central,Frankfurt,Authorized,27,36,4.52
+DLR-081,San Jose AutoCare Hub #81,North America - West,San Jose,Authorized,13,36,4.55
+DLR-082,Newark AutoCare Hub #82,North America - East,Newark,Authorized,24,36,3.9
+DLR-083,Detroit AutoCare Hub #83,North America - Central,Detroit,Authorized,28,36,3.85
+DLR-084,Frankfurt AutoCare Hub #84,Europe - Central,Frankfurt,Authorized,20,36,4.37
+DLR-085,San Jose AutoCare Hub #85,North America - West,San Jose,Authorized,14,36,3.97
+DLR-086,Newark AutoCare Hub #86,North America - East,Newark,Authorized,18,36,3.92
+DLR-087,Detroit AutoCare Hub #87,North America - Central,Detroit,Authorized,14,36,4.0
+DLR-088,Frankfurt AutoCare Hub #88,Europe - Central,Frankfurt,Authorized,24,36,4.86
+DLR-089,San Jose AutoCare Hub #89,North America - West,San Jose,Authorized,34,36,4.2
+DLR-090,Newark AutoCare Hub #90,North America - East,Newark,Authorized,24,36,4.48
+DLR-091,Detroit AutoCare Hub #91,North America - Central,Detroit,Authorized,17,36,4.9
+DLR-092,Frankfurt AutoCare Hub #92,Europe - Central,Frankfurt,Authorized,10,36,4.35
+DLR-093,San Jose AutoCare Hub #93,North America - West,San Jose,Authorized,21,36,3.9
+DLR-094,Newark AutoCare Hub #94,North America - East,Newark,Authorized,29,36,4.36
+DLR-095,Detroit AutoCare Hub #95,North America - Central,Detroit,Authorized,26,36,4.88
+DLR-096,Frankfurt AutoCare Hub #96,Europe - Central,Frankfurt,Authorized,22,36,4.46
+DLR-097,San Jose AutoCare Hub #97,North America - West,San Jose,Authorized,23,36,4.11
+DLR-098,Newark AutoCare Hub #98,North America - East,Newark,Authorized,21,36,4.18
+DLR-099,Detroit AutoCare Hub #99,North America - Central,Detroit,Authorized,23,36,4.3
+DLR-100,Frankfurt AutoCare Hub #100,Europe - Central,Frankfurt,Authorized,23,36,3.82

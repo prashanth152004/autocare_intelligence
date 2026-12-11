@@ -1,0 +1,93 @@
+name: AutoCare Intelligence CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-data-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Python lint (ruff)
+        run: ruff check backend streaming ml automation orchestration tests || true
+
+      - name: Generate sample datasets & run full pytest suite
+        env:
+          USE_SQLITE: "true"
+          JWT_SECRET_KEY: ${{ secrets.CI_JWT_SECRET || 'ci-test-secret-key-min-32-chars-autocare' }}
+        run: |
+          python data/generator/generate_datasets.py --vehicles 200 --dealers 15 --telemetry 1000 --diagnostics 300 --service 300 --warranty 150 --parts 100
+          pytest -v
+
+  dbt-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dbt-postgres and parse project
+        run: |
+          pip install dbt-core dbt-postgres
+          cd warehouse/dbt
+          dbt parse --profiles-dir .
+
+  frontend-lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package.json
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm install
+      - name: Lint frontend
+        working-directory: frontend
+        run: npm run lint
+      - name: Build Next.js production bundle
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+        run: npm run build
+
+  docker-build:
+    needs: [backend-and-data-tests, frontend-lint-and-build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Backend Docker image
+        run: docker build -f docker/Dockerfile.backend -t autocare-backend:ci .
+      - name: Build Frontend Docker image
+        run: docker build -f docker/Dockerfile.frontend -t autocare-frontend:ci .
+
+  deploy-gcp-cloud-run:
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_GCP_DEPLOY == 'true'
+    needs: [docker-build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      - name: Configure Docker & Deploy to Cloud Run
+        run: |
+          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+          echo "Deploy backend & frontend images using secrets.GCP_PROJECT_ID"

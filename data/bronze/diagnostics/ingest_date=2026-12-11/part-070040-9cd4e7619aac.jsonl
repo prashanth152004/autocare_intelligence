@@ -1,0 +1,1 @@
+{"_ingestion_ts": "2026-12-11T07:00:40.284789+00:00", "_source": "kafka_stream", "_batch_id": "9cd4e7619aac", "diagnostic_id": "DIA-LIVE-C6EE7F7A", "vehicle_id": "VEH-00032", "timestamp": "2026-12-11T07:00:40.284763+00:00", "code": "P0A80", "component": "Battery Pack", "severity": "Critical", "description": "Replace Hybrid/EV Battery Pack"}

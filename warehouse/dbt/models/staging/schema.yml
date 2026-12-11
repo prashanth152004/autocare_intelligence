@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_vehicles
+    description: Cleansed vehicle master records.
+    columns:
+      - name: vehicle_id
+        tests:
+          - not_null
+          - unique
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['Active', 'In Service', 'Retired']
+
+  - name: stg_telemetry
+    description: Incremental cleansed vehicle telemetry readings.
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: vehicle_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_vehicles')
+              field: vehicle_id
+
+  - name: stg_diagnostics
+    description: Cleansed diagnostic trouble code events.
+    columns:
+      - name: diagnostic_id
+        tests:
+          - not_null
+          - unique
+      - name: severity
+        tests:
+          - accepted_values:
+              values: ['Low', 'Medium', 'High', 'Critical']
+
+  - name: stg_service
+    columns:
+      - name: service_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_warranty
+    columns:
+      - name: claim_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_parts
+    columns:
+      - name: part_id
+        tests:
+          - not_null
+          - unique

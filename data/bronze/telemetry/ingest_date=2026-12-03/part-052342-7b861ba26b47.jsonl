@@ -1,0 +1,1 @@
+{"_ingestion_ts": "2026-12-03T05:23:42.277662+00:00", "_source": "kafka_simulator", "_batch_id": "7b861ba26b47", "event_id": "TEL-LIVE-0D4E126A80", "vehicle_id": "VEH-00008", "timestamp": "2026-12-03T05:23:42.277649+00:00", "rpm": 5383, "temperature": 103.91, "battery": 10.78, "vibration": 1.257}

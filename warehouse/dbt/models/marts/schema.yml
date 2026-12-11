@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: mart_executive_kpis
+    description: Executive-level fleet, warranty, service, and parts summary.
+    columns:
+      - name: total_vehicles
+        tests:
+          - not_null
+
+  - name: mart_vehicle_health
+    description: Vehicle-level telemetry, diagnostics, and health score classification.
+    columns:
+      - name: vehicle_id
+        tests:
+          - not_null
+          - unique
+      - name: health_tier
+        tests:
+          - accepted_values:
+              values: ['Healthy', 'Moderate Risk', 'High Risk', 'Critical']
+
+  - name: mart_dealer_performance
+    description: Dealer turnaround, service cost, repeat rate, and warranty scorecard.
+    columns:
+      - name: dealer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: mart_service_analytics
+    description: Monthly service visit frequency and cost trends by model and component.
+
+  - name: mart_warranty_analytics
+    description: Warranty claim frequency, expenditure, and anomaly aggregation.
+
+  - name: mart_parts_planning
+    description: Dealer-level spare parts stock, days of supply, and replenishment recommendations.
+    columns:
+      - name: part_id
+        tests:
+          - not_null
+          - unique

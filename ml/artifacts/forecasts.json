@@ -1,0 +1,350 @@
+{
+  "timeline": [
+    {
+      "month": "2024-12",
+      "actual_visits": 216,
+      "predicted_visits": 216.5,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-01",
+      "actual_visits": 350,
+      "predicted_visits": 349.4,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-02",
+      "actual_visits": 291,
+      "predicted_visits": 291.3,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-03",
+      "actual_visits": 347,
+      "predicted_visits": 346.8,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-04",
+      "actual_visits": 371,
+      "predicted_visits": 371.0,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-05",
+      "actual_visits": 363,
+      "predicted_visits": 362.5,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-06",
+      "actual_visits": 335,
+      "predicted_visits": 335.7,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-07",
+      "actual_visits": 360,
+      "predicted_visits": 359.5,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-08",
+      "actual_visits": 351,
+      "predicted_visits": 351.3,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-09",
+      "actual_visits": 324,
+      "predicted_visits": 324.5,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-10",
+      "actual_visits": 345,
+      "predicted_visits": 344.3,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-11",
+      "actual_visits": 341,
+      "predicted_visits": 340.3,
+      "is_forecast": false
+    },
+    {
+      "month": "2025-12",
+      "actual_visits": 329,
+      "predicted_visits": 329.2,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-01",
+      "actual_visits": 323,
+      "predicted_visits": 323.2,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-02",
+      "actual_visits": 288,
+      "predicted_visits": 288.7,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-03",
+      "actual_visits": 320,
+      "predicted_visits": 320.2,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-04",
+      "actual_visits": 399,
+      "predicted_visits": 398.5,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-05",
+      "actual_visits": 356,
+      "predicted_visits": 355.9,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-06",
+      "actual_visits": 342,
+      "predicted_visits": 341.8,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-07",
+      "actual_visits": 336,
+      "predicted_visits": 336.5,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-08",
+      "actual_visits": 338,
+      "predicted_visits": 354.2,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-09",
+      "actual_visits": 321,
+      "predicted_visits": 325.1,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-10",
+      "actual_visits": 324,
+      "predicted_visits": 332.1,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-11",
+      "actual_visits": 317,
+      "predicted_visits": 296.6,
+      "is_forecast": false
+    },
+    {
+      "month": "2026-12",
+      "actual_visits": null,
+      "predicted_visits": 296.0,
+      "is_forecast": true
+    },
+    {
+      "month": "2027-01",
+      "actual_visits": null,
+      "predicted_visits": 330.9,
+      "is_forecast": true
+    },
+    {
+      "month": "2027-02",
+      "actual_visits": null,
+      "predicted_visits": 288.7,
+      "is_forecast": true
+    }
+  ],
+  "by_dealer": [
+    {
+      "dealer_id": "DLR-022",
+      "recent_90d_visits": 17,
+      "avg_cost": 856.07,
+      "forecast_next_30d": 6.0
+    },
+    {
+      "dealer_id": "DLR-024",
+      "recent_90d_visits": 16,
+      "avg_cost": 1504.53,
+      "forecast_next_30d": 5.6
+    },
+    {
+      "dealer_id": "DLR-090",
+      "recent_90d_visits": 16,
+      "avg_cost": 1052.42,
+      "forecast_next_30d": 5.6
+    },
+    {
+      "dealer_id": "DLR-028",
+      "recent_90d_visits": 16,
+      "avg_cost": 1171.03,
+      "forecast_next_30d": 5.6
+    },
+    {
+      "dealer_id": "DLR-054",
+      "recent_90d_visits": 15,
+      "avg_cost": 1103.11,
+      "forecast_next_30d": 5.2
+    },
+    {
+      "dealer_id": "DLR-078",
+      "recent_90d_visits": 15,
+      "avg_cost": 888.24,
+      "forecast_next_30d": 5.2
+    },
+    {
+      "dealer_id": "DLR-051",
+      "recent_90d_visits": 15,
+      "avg_cost": 938.52,
+      "forecast_next_30d": 5.2
+    },
+    {
+      "dealer_id": "DLR-021",
+      "recent_90d_visits": 14,
+      "avg_cost": 1067.06,
+      "forecast_next_30d": 4.9
+    },
+    {
+      "dealer_id": "DLR-015",
+      "recent_90d_visits": 14,
+      "avg_cost": 1250.74,
+      "forecast_next_30d": 4.9
+    },
+    {
+      "dealer_id": "DLR-070",
+      "recent_90d_visits": 14,
+      "avg_cost": 788.59,
+      "forecast_next_30d": 4.9
+    },
+    {
+      "dealer_id": "DLR-077",
+      "recent_90d_visits": 14,
+      "avg_cost": 945.8,
+      "forecast_next_30d": 4.9
+    },
+    {
+      "dealer_id": "DLR-042",
+      "recent_90d_visits": 14,
+      "avg_cost": 964.22,
+      "forecast_next_30d": 4.9
+    },
+    {
+      "dealer_id": "DLR-057",
+      "recent_90d_visits": 14,
+      "avg_cost": 1129.84,
+      "forecast_next_30d": 4.9
+    },
+    {
+      "dealer_id": "DLR-034",
+      "recent_90d_visits": 14,
+      "avg_cost": 1479.22,
+      "forecast_next_30d": 4.9
+    },
+    {
+      "dealer_id": "DLR-079",
+      "recent_90d_visits": 13,
+      "avg_cost": 1152.92,
+      "forecast_next_30d": 4.6
+    },
+    {
+      "dealer_id": "DLR-088",
+      "recent_90d_visits": 13,
+      "avg_cost": 1133.91,
+      "forecast_next_30d": 4.6
+    },
+    {
+      "dealer_id": "DLR-072",
+      "recent_90d_visits": 13,
+      "avg_cost": 699.03,
+      "forecast_next_30d": 4.6
+    },
+    {
+      "dealer_id": "DLR-023",
+      "recent_90d_visits": 13,
+      "avg_cost": 930.15,
+      "forecast_next_30d": 4.6
+    },
+    {
+      "dealer_id": "DLR-083",
+      "recent_90d_visits": 12,
+      "avg_cost": 661.3,
+      "forecast_next_30d": 4.2
+    },
+    {
+      "dealer_id": "DLR-081",
+      "recent_90d_visits": 12,
+      "avg_cost": 762.1,
+      "forecast_next_30d": 4.2
+    },
+    {
+      "dealer_id": "DLR-033",
+      "recent_90d_visits": 12,
+      "avg_cost": 1364.0,
+      "forecast_next_30d": 4.2
+    },
+    {
+      "dealer_id": "DLR-036",
+      "recent_90d_visits": 12,
+      "avg_cost": 715.82,
+      "forecast_next_30d": 4.2
+    },
+    {
+      "dealer_id": "DLR-029",
+      "recent_90d_visits": 12,
+      "avg_cost": 1501.7,
+      "forecast_next_30d": 4.2
+    },
+    {
+      "dealer_id": "DLR-075",
+      "recent_90d_visits": 12,
+      "avg_cost": 812.84,
+      "forecast_next_30d": 4.2
+    },
+    {
+      "dealer_id": "DLR-098",
+      "recent_90d_visits": 12,
+      "avg_cost": 879.38,
+      "forecast_next_30d": 4.2
+    }
+  ],
+  "by_model": [
+    {
+      "model": "Apex EV",
+      "recent_90d_visits": 277,
+      "avg_cost": 1556.76,
+      "forecast_next_30d": 97.0
+    },
+    {
+      "model": "Horizon SUV",
+      "recent_90d_visits": 221,
+      "avg_cost": 757.53,
+      "forecast_next_30d": 77.4
+    },
+    {
+      "model": "Titan Truck",
+      "recent_90d_visits": 164,
+      "avg_cost": 875.28,
+      "forecast_next_30d": 57.4
+    },
+    {
+      "model": "Pulse Crossover",
+      "recent_90d_visits": 152,
+      "avg_cost": 727.59,
+      "forecast_next_30d": 53.2
+    },
+    {
+      "model": "Vanguard Sedan",
+      "recent_90d_visits": 151,
+      "avg_cost": 789.83,
+      "forecast_next_30d": 52.8
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-12-11T07:06:43.986816+00:00",
+  "vehicles_scored": 5000,
+  "models": {
+    "model_a_failure_risk": {
+      "model_name": "Failure Risk Prediction (XGBoost Classifier)",
+      "business_objective": "Predict probability a vehicle experiences an unscheduled component failure or critical fault within 30 days.",
+      "label_definition": "Synthetic proxy label: 1 if vehicle had a Critical DTC or unscheduled Failure Inspection/Replacement service visit; 0 otherwise.",
+      "limitations": "Trained on synthetically generated telemetry and service outcomes; requires calibration on real OEM telematics and field warranty claims before production deployment.",
+      "train_samples": 3000,
+      "val_samples": 1000,
+      "test_samples": 1000,
+      "positive_rate": 0.3992,
+      "selected_threshold": 0.425,
+      "test_metrics": {
+        "precision": 0.8438,
+        "recall": 0.9073,
+        "f1_score": 0.8744,
+        "roc_auc": 0.9358,
+        "confusion_matrix": [
+          [
+            534,
+            67
+          ],
+          [
+            37,
+            362
+          ]
+        ]
+      },
+      "feature_importances": {
+        "avg_vibration": 0.4412,
+        "avg_rpm": 0.128,
+        "early_diag_count": 0.096,
+        "odometer_km": 0.0507,
+        "vehicle_age_days": 0.0504,
+        "avg_battery": 0.0339,
+        "avg_temp": 0.0325,
+        "min_battery": 0.0261,
+        "max_temp": 0.0256,
+        "max_vibration": 0.025,
+        "max_rpm": 0.0243,
+        "preventive_service_count": 0.0243,
+        "std_temp": 0.0238,
+        "is_ev_or_diesel": 0.018
+      }
+    },
+    "model_b_sensor_anomaly": {
+      "model_name": "Sensor Anomaly Detection (Isolation Forest)",
+      "business_objective": "Detect abnormal temperature, RPM, battery voltage, and vibration readings in real-time telemetry streams.",
+      "features": [
+        "rpm",
+        "temperature",
+        "battery",
+        "vibration"
+      ],
+      "train_samples": 40000,
+      "test_samples": 10000,
+      "contamination": 0.12,
+      "limitations": "Unsupervised anomaly boundary evaluated against synthetic stress-regime indicators rather than labeled field sensor faults.",
+      "test_metrics": {
+        "precision_vs_stress_proxy": 0.9164,
+        "recall_vs_stress_proxy": 0.3603,
+        "f1_vs_stress_proxy": 0.5172,
+        "detected_anomaly_rate": 0.1172,
+        "mean_anomaly_score": -0.0767
+      }
+    },
+    "model_c_service_forecast": {
+      "model_name": "Service Demand Forecasting (Time-Series GBR)",
+      "business_objective": "Forecast future monthly and 30-day service demand overall, by dealer, and by vehicle model to optimize bay capacity and parts staging.",
+      "train_months": 20,
+      "test_months": 4,
+      "limitations": "Synthetic uniform-ish seasonality limits complex multi-year macro trend capture.",
+      "test_metrics": {
+        "mae": 12.2,
+        "rmse": 13.79,
+        "mape_pct": 3.75
+      }
+    },
+    "model_d_warranty_anomaly": {
+      "model_name": "Warranty Anomaly Detection (Z-Score + Isolation Forest)",
+      "business_objective": "Detect unusually high warranty claim payouts and dealer/component claim frequency spikes.",
+      "total_claims_analyzed": 3000,
+      "anomalies_flagged": 150,
+      "anomaly_rate_pct": 5.0,
+      "top_anomalous_components": {
+        "Inverter Module": 82,
+        "Battery Pack": 43,
+        "Turbocharger": 8,
+        "Thermal Cooling Pump": 6,
+        "Alternator": 4
+      },
+      "limitations": "Anomaly thresholds calibrated on synthetic claim distributions; domain audit required for fraud adjudication."
+    }
+  }
+}

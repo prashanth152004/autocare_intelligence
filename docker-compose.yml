@@ -1,0 +1,247 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: autocare-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-autocare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-autocare_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-autocare_dw}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./warehouse/sql/01_schema_oltp.sql:/docker-entrypoint-initdb.d/01_schema_oltp.sql:ro
+      - ./warehouse/sql/02_schema_star_warehouse.sql:/docker-entrypoint-initdb.d/02_schema_star_warehouse.sql:ro
+      - ./warehouse/sql/03_indexes_partitions.sql:/docker-entrypoint-initdb.d/03_indexes_partitions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-autocare} -d ${POSTGRES_DB:-autocare_dw}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  kafka:
+    image: apache/kafka:3.8.1
+    container_name: autocare-kafka
+    ports:
+      - "${KAFKA_PORT:-9092}:9092"
+      - "${KAFKA_HOST_PORT:-19092}:19092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,PLAINTEXT_HOST://:19092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:${KAFKA_HOST_PORT:-19092}
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    volumes:
+      - kafka_data:/tmp/kraft-combined-logs
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: autocare-minio
+    user: "0"
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin123}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  bootstrap-data:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: autocare-bootstrap
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-autocare}:${POSTGRES_PASSWORD:-autocare_dev_pass}@postgres:5432/${POSTGRES_DB:-autocare_dw}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin123}
+    volumes:
+      - ./data:/app/data
+      - ./ml/artifacts:/app/ml/artifacts
+    command: >
+      sh -c "python -m streaming.lakehouse && python -m ml.train_models && python -m automation.decision_engine && python -m orchestration.data_quality"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    restart: "no"
+    networks:
+      - autocare-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: autocare-backend
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-autocare}:${POSTGRES_PASSWORD:-autocare_dev_pass}@postgres:5432/${POSTGRES_DB:-autocare_dw}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin123}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-autocare-dev-secret-key-change-in-production-min-32-chars}
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-3000},http://127.0.0.1:${FRONTEND_PORT:-3000}
+    volumes:
+      - ./data:/app/data
+      - ./ml/artifacts:/app/ml/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+      bootstrap-data:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000/api/health\")'"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  kafka-consumer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: autocare-kafka-consumer
+    command: ["python", "-m", "streaming.kafka_consumer"]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-autocare}:${POSTGRES_PASSWORD:-autocare_dev_pass}@postgres:5432/${POSTGRES_DB:-autocare_dw}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin123}
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      bootstrap-data:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  kafka-producer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: autocare-kafka-producer
+    command: ["python", "-m", "streaming.kafka_producer", "--count", "1000", "--interval", "2.0"]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-autocare}:${POSTGRES_PASSWORD:-autocare_dev_pass}@postgres:5432/${POSTGRES_DB:-autocare_dw}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      bootstrap-data:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.pipeline
+    container_name: autocare-airflow
+    ports:
+      - "${AIRFLOW_PORT:-8080}:8080"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /app/orchestration/airflow/dags
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-autocare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-autocare_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-autocare_dw}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-autocare}:${POSTGRES_PASSWORD:-autocare_dev_pass}@postgres:5432/${POSTGRES_DB:-autocare_dw}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin123}
+    volumes:
+      - ./data:/app/data
+      - ./ml/artifacts:/app/ml/artifacts
+    command: ["airflow", "standalone"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      bootstrap-data:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  spark:
+    image: apache/spark:3.5.3
+    container_name: autocare-spark
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
+    ports:
+      - "${SPARK_UI_PORT:-8081}:8080"
+      - "${SPARK_MASTER_PORT:-7077}:7077"
+    volumes:
+      - ./streaming:/opt/spark-apps/streaming
+      - ./data:/opt/spark-apps/data
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: autocare-frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+volumes:
+  pg_data:
+  kafka_data:
+  minio_data:
+
+networks:
+  autocare-net:
+    driver: bridge

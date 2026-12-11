@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: oltp
+    schema: oltp
+    description: Operational AutoCare Intelligence Silver-cleansed tables in PostgreSQL.
+    tables:
+      - name: vehicles
+        description: Master vehicle registry.
+      - name: telemetry_events
+        description: Cleansed connected vehicle telemetry events.
+      - name: diagnostic_events
+        description: Diagnostic trouble code (DTC) events.
+      - name: service_records
+        description: Historical dealer service visits.
+      - name: warranty_claims
+        description: Warranty claim submissions and payouts.
+      - name: spare_parts
+        description: Dealer-level spare parts inventory snapshots.
+  - name: dw
+    schema: dw
+    description: Dimensional warehouse reference tables.
+    tables:
+      - name: dim_dealer
+      - name: dim_model
+      - name: dim_component
+      - name: dim_date
