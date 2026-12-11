@@ -70,6 +70,8 @@ case "$ACTION" in
     AIRFLOW_PORT="$(get_env_val AIRFLOW_PORT 8080)"
     MINIO_CONSOLE_PORT="$(get_env_val MINIO_CONSOLE_PORT 9001)"
     SPARK_UI_PORT="$(get_env_val SPARK_UI_PORT 8081)"
+    POSTGRES_UI_PORT="$(get_env_val POSTGRES_UI_PORT 8083)"
+    KAFKA_UI_PORT="$(get_env_val KAFKA_UI_PORT 8084)"
 
     echo "Waiting for backend health check at http://localhost:${BACKEND_PORT}/api/health ..."
     for _ in $(seq 1 60); do
@@ -81,11 +83,13 @@ case "$ACTION" in
 
     echo ""
     echo "AutoCare Intelligence is running in local Docker:"
-    echo "  - Dashboard (Frontend): http://localhost:${FRONTEND_PORT}"
-    echo "  - API Docs (Backend):   http://localhost:${BACKEND_PORT}/docs"
-    echo "  - Airflow UI:           http://localhost:${AIRFLOW_PORT}"
-    echo "  - MinIO Console:        http://localhost:${MINIO_CONSOLE_PORT}"
-    echo "  - Spark Master UI:      http://localhost:${SPARK_UI_PORT}"
+    echo "  - Dashboard (Frontend):    http://localhost:${FRONTEND_PORT}"
+    echo "  - API Docs (Backend):      http://localhost:${BACKEND_PORT}/docs"
+    echo "  - Airflow UI:              http://localhost:${AIRFLOW_PORT}"
+    echo "  - MinIO Console:           http://localhost:${MINIO_CONSOLE_PORT}"
+    echo "  - Spark Master Web UI:     http://localhost:${SPARK_UI_PORT}"
+    echo "  - PostgreSQL UI (Adminer): http://localhost:${POSTGRES_UI_PORT}"
+    echo "  - Kafka Web UI:            http://localhost:${KAFKA_UI_PORT}"
     echo ""
     docker compose ps
     ;;

@@ -1,9 +1,18 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Play, Workflow } from "lucide-react";
+import { ExternalLink, Play, Workflow } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { Button, Card, PageHeader, SeverityBadge } from "@/components/ui";
+
+const TOOL_CONSOLES = [
+  { name: "Spark Master Web UI", url: "http://localhost:8081", note: "Web UI (port 7077 is Spark RPC, not HTTP)" },
+  { name: "Airflow UI", url: "http://localhost:8082", note: "DAG scheduling & task logs" },
+  { name: "PostgreSQL UI (Adminer)", url: "http://localhost:8083/?pgsql=postgres&username=autocare&db=autocare_dw", note: "Browser SQL UI (port 5432 is TCP/SQL, not HTTP)" },
+  { name: "Kafka Web UI", url: "http://localhost:8084", note: "Topics & consumer groups (port 19092 is TCP broker)" },
+  { name: "MinIO Console", url: "http://localhost:9001", note: "Bronze S3 data lake object browser" },
+  { name: "FastAPI Swagger Docs", url: "http://localhost:8000/docs", note: "Interactive OpenAPI endpoints" },
+];
 
 export default function PipelinesPage() {
   const [data, setData] = useState<any>(null);
@@ -51,6 +60,28 @@ export default function PipelinesPage() {
           {banner}
         </div>
       )}
+
+      <Card>
+        <h2 className="mb-3 text-sm font-semibold text-white">Infrastructure & Tool Web Consoles</h2>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {TOOL_CONSOLES.map((tool) => (
+            <a
+              key={tool.name}
+              href={tool.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-start justify-between rounded-lg border border-slate-800 bg-navy-950 p-3 text-xs transition-colors hover:border-cyan-500/40"
+            >
+              <div>
+                <div className="font-semibold text-cyan-400">{tool.name}</div>
+                <div className="mt-1 font-mono text-[11px] text-slate-300">{tool.url.split("?")[0]}</div>
+                <div className="mt-1 text-[11px] text-slate-400">{tool.note}</div>
+              </div>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            </a>
+          ))}
+        </div>
+      </Card>
 
       <Card>
         <h2 className="mb-3 text-sm font-semibold text-white">Configured Airflow DAGs ({data.dags.length})</h2>

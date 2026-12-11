@@ -216,6 +216,37 @@ services:
     networks:
       - autocare-net
 
+  postgres-ui:
+    image: adminer:latest
+    container_name: autocare-postgres-ui
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: pepa-linha-dark
+    ports:
+      - "${POSTGRES_UI_PORT:-8083}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:latest
+    container_name: autocare-kafka-ui
+    environment:
+      KAFKA_CLUSTERS_0_NAME: autocare-local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      DYNAMIC_CONFIG_ENABLED: "true"
+    ports:
+      - "${KAFKA_UI_PORT:-8084}:8080"
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - autocare-net
+
   frontend:
     build:
       context: .

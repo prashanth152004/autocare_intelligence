@@ -40,12 +40,14 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Services exposed:
+Services exposed (Browser Web UIs):
 - **Next.js Dashboard**: `http://localhost:3000`
 - **FastAPI Swagger / OpenAPI**: `http://localhost:8000/docs`
-- **Airflow UI**: `http://localhost:8080`
+- **Spark Master Web UI**: `http://localhost:8081` *(Note: port `7077` is Spark's binary RPC protocol `spark://localhost:7077`, not HTTP)*
+- **Airflow UI**: `http://localhost:8080` *(or `http://localhost:8082` when `AIRFLOW_PORT=8082` in `.env`)*
+- **PostgreSQL Web UI (Adminer)**: `http://localhost:8083` *(Note: port `5432` is PostgreSQL's TCP/SQL port, not HTTP)*
+- **Kafka Web UI**: `http://localhost:8084` *(Note: port `19092` is Kafka's binary broker port, not HTTP)*
 - **MinIO Console**: `http://localhost:9001`
-- **Spark Master UI**: `http://localhost:8081`
 
 Stop services while **preserving persistent database, Kafka, and MinIO volumes**:
 ```bash
